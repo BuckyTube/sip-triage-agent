@@ -1,0 +1,99 @@
+# Synthetic trace written for this repo: the call is answered but the ACK never arrives.
+# Bob keeps retransmitting the 200 OK (starting at T1 = 0.5 s, doubling up to T2 = 4 s).
+# After 64 x T1 = 32 s without an ACK, Bob gives up and tears the call down with BYE.
+# (Some 200 OK retransmissions are left out to keep the file short.)
+
+--- 0.000 alice -> bob
+INVITE sip:bob@biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 0.070 bob -> alice
+SIP/2.0 100 Trying
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 0.350 bob -> alice
+SIP/2.0 180 Ringing
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 2.000 bob -> alice
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Contact: <sip:bob@10.20.30.40:5060>
+Content-Length: 0
+
+--- 2.500 bob -> alice
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Contact: <sip:bob@10.20.30.40:5060>
+Content-Length: 0
+
+--- 3.500 bob -> alice
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Contact: <sip:bob@10.20.30.40:5060>
+Content-Length: 0
+
+--- 5.500 bob -> alice
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Contact: <sip:bob@10.20.30.40:5060>
+Content-Length: 0
+
+--- 9.500 bob -> alice
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK7e2a
+From: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+To: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 INVITE
+Contact: <sip:bob@10.20.30.40:5060>
+Content-Length: 0
+
+--- 34.000 bob -> alice
+BYE sip:alice@client.atlanta.example.com SIP/2.0
+Via: SIP/2.0/UDP 10.20.30.40:5060;branch=z9hG4bKbye01
+From: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+To: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 BYE
+Content-Length: 0
+
+--- 34.060 alice -> bob
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 10.20.30.40:5060;branch=z9hG4bKbye01
+From: Bob <sip:bob@biloxi.example.com>;tag=1928301774
+To: Alice <sip:alice@atlanta.example.com>;tag=a73kszlfl
+Call-ID: f81d4fae7dec11d0a765@atlanta.example.com
+CSeq: 1 BYE
+Content-Length: 0

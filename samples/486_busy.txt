@@ -1,0 +1,38 @@
+# Synthetic trace written for this repo: the callee is busy and rejects the call with 486.
+# Loosely modelled on the "unsuccessful busy" flow in RFC 3665 (SDP bodies left out).
+
+--- 0.000 alice -> bob
+INVITE sip:bob@biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: 2xTb9vxSit55XU7p8@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 0.090 bob -> alice
+SIP/2.0 100 Trying
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: 2xTb9vxSit55XU7p8@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 0.230 bob -> alice
+SIP/2.0 486 Busy Here
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>;tag=314159
+Call-ID: 2xTb9vxSit55XU7p8@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 0.260 alice -> bob
+ACK sip:bob@biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>;tag=314159
+Call-ID: 2xTb9vxSit55XU7p8@atlanta.example.com
+CSeq: 1 ACK
+Content-Length: 0

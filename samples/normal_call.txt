@@ -1,0 +1,66 @@
+# Synthetic trace written for this repo: a normal call that is answered and hung up.
+# Loosely modelled on the basic successful call flow in RFC 3665 (SDP bodies left out).
+# Format: "--- <seconds> <from> -> <to>" starts each message, then the SIP start line and headers.
+
+--- 0.000 alice -> bob
+INVITE sip:bob@biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: 3848276298220188511@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 0.080 bob -> alice
+SIP/2.0 100 Trying
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: 3848276298220188511@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 0.410 bob -> alice
+SIP/2.0 180 Ringing
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>;tag=8321234356
+Call-ID: 3848276298220188511@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 4.950 bob -> alice
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bf9
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>;tag=8321234356
+Call-ID: 3848276298220188511@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 5.010 alice -> bob
+ACK sip:bob@client.biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK74bd5
+From: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+To: Bob <sip:bob@biloxi.example.com>;tag=8321234356
+Call-ID: 3848276298220188511@atlanta.example.com
+CSeq: 1 ACK
+Content-Length: 0
+
+--- 64.200 bob -> alice
+BYE sip:alice@client.atlanta.example.com SIP/2.0
+Via: SIP/2.0/UDP client.biloxi.example.com:5060;branch=z9hG4bKnashds7
+From: Bob <sip:bob@biloxi.example.com>;tag=8321234356
+To: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+Call-ID: 3848276298220188511@atlanta.example.com
+CSeq: 1 BYE
+Content-Length: 0
+
+--- 64.260 alice -> bob
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP client.biloxi.example.com:5060;branch=z9hG4bKnashds7
+From: Bob <sip:bob@biloxi.example.com>;tag=8321234356
+To: Alice <sip:alice@atlanta.example.com>;tag=9fxced76sl
+Call-ID: 3848276298220188511@atlanta.example.com
+CSeq: 1 BYE
+Content-Length: 0
