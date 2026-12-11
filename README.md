@@ -101,7 +101,7 @@ All traces are **synthetic**, written for this repo and loosely modelled on the 
 |---|---|---|
 | `normal_call.txt` | Call answered, then hung up | Nothing (LLM skipped) |
 | `486_busy.txt` | Callee busy | 486 error response (low severity) |
-| `408_timeout.txt` | INVITE never answered; proxy gives up after 32 s | 408 plus 6 INVITE retransmissions |
+| `408_timeout.txt` | Proxy answers 100 Trying and forwards the INVITE; the callee never responds, so the proxy returns 408 when its Timer B fires (32 s) | 408 plus 6 INVITE retransmissions from the proxy to the callee |
 | `missing_ack.txt` | 200 OK never ACKed; callee sends BYE after 32 s | Missing ACK plus 200 OK retransmissions; Contact is a private IP |
 | `slow_post_dial.txt` | 8.4 s of silence before ringing | Post-dial delay above 5 s |
 

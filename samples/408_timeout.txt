@@ -1,6 +1,8 @@
-# Synthetic trace written for this repo: the INVITE gets no answer at all.
-# Alice retransmits the INVITE on Timer A (0.5 s, doubling). After Timer B (64 x T1 = 32 s)
-# the outbound proxy gives up and answers 408 Request Timeout; Alice ACKs the 408.
+# Synthetic trace written for this repo: the callee never answers.
+# The proxy accepts Alice's INVITE (its 100 Trying stops Alice's own resends) and forwards it to Bob.
+# Bob never responds, so the proxy resends the INVITE on Timer A (0.5 s, doubling).
+# When the proxy's Timer B (64 x T1 = 32 s) fires, it gives up and returns 408 Request Timeout
+# to Alice, who ACKs it.
 
 --- 0.000 alice -> proxy
 INVITE sip:bob@biloxi.example.com SIP/2.0
@@ -11,61 +13,85 @@ Call-ID: 9b2e41f0c3@atlanta.example.com
 CSeq: 1 INVITE
 Content-Length: 0
 
---- 0.500 alice -> proxy
-INVITE sip:bob@biloxi.example.com SIP/2.0
-Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c
+--- 0.040 proxy -> alice
+SIP/2.0 100 Trying
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
 From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
 To: Bob <sip:bob@biloxi.example.com>
 Call-ID: 9b2e41f0c3@atlanta.example.com
 CSeq: 1 INVITE
 Content-Length: 0
 
---- 1.500 alice -> proxy
-INVITE sip:bob@biloxi.example.com SIP/2.0
-Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c
+--- 0.050 proxy -> bob
+INVITE sip:bob@client.biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP proxy.atlanta.example.com:5060;branch=z9hG4bK77ef4c2312983.1
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
 From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
 To: Bob <sip:bob@biloxi.example.com>
 Call-ID: 9b2e41f0c3@atlanta.example.com
 CSeq: 1 INVITE
 Content-Length: 0
 
---- 3.500 alice -> proxy
-INVITE sip:bob@biloxi.example.com SIP/2.0
-Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c
+--- 0.550 proxy -> bob
+INVITE sip:bob@client.biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP proxy.atlanta.example.com:5060;branch=z9hG4bK77ef4c2312983.1
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
 From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
 To: Bob <sip:bob@biloxi.example.com>
 Call-ID: 9b2e41f0c3@atlanta.example.com
 CSeq: 1 INVITE
 Content-Length: 0
 
---- 7.500 alice -> proxy
-INVITE sip:bob@biloxi.example.com SIP/2.0
-Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c
+--- 1.550 proxy -> bob
+INVITE sip:bob@client.biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP proxy.atlanta.example.com:5060;branch=z9hG4bK77ef4c2312983.1
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
 From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
 To: Bob <sip:bob@biloxi.example.com>
 Call-ID: 9b2e41f0c3@atlanta.example.com
 CSeq: 1 INVITE
 Content-Length: 0
 
---- 15.500 alice -> proxy
-INVITE sip:bob@biloxi.example.com SIP/2.0
-Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c
+--- 3.550 proxy -> bob
+INVITE sip:bob@client.biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP proxy.atlanta.example.com:5060;branch=z9hG4bK77ef4c2312983.1
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
 From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
 To: Bob <sip:bob@biloxi.example.com>
 Call-ID: 9b2e41f0c3@atlanta.example.com
 CSeq: 1 INVITE
 Content-Length: 0
 
---- 32.000 proxy -> alice
+--- 7.550 proxy -> bob
+INVITE sip:bob@client.biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP proxy.atlanta.example.com:5060;branch=z9hG4bK77ef4c2312983.1
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
+From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: 9b2e41f0c3@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 15.550 proxy -> bob
+INVITE sip:bob@client.biloxi.example.com SIP/2.0
+Via: SIP/2.0/UDP proxy.atlanta.example.com:5060;branch=z9hG4bK77ef4c2312983.1
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
+From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
+To: Bob <sip:bob@biloxi.example.com>
+Call-ID: 9b2e41f0c3@atlanta.example.com
+CSeq: 1 INVITE
+Content-Length: 0
+
+--- 32.050 proxy -> alice
 SIP/2.0 408 Request Timeout
-Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c
+Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c;received=192.0.2.101
 From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
 To: Bob <sip:bob@biloxi.example.com>;tag=p77x1
 Call-ID: 9b2e41f0c3@atlanta.example.com
 CSeq: 1 INVITE
 Content-Length: 0
 
---- 32.030 alice -> proxy
+--- 32.080 alice -> proxy
 ACK sip:bob@biloxi.example.com SIP/2.0
 Via: SIP/2.0/UDP client.atlanta.example.com:5060;branch=z9hG4bK5a1c
 From: Alice <sip:alice@atlanta.example.com>;tag=88sja8x
