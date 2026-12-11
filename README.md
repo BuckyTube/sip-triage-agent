@@ -69,6 +69,30 @@ uv run python -m sip_triage samples/486_busy.txt --no-llm
 
 Other flags: `--history` (print the saved checkpoints) and `--mermaid` (print the graph).
 
+### Example output
+
+Real runs with `qwen2.5:3b` on a laptop CPU (no GPU) are in [`examples/`](examples/). For the slow post-dial trace, the rules find:
+
+> **MEDIUM** `post_dial_delay`: Post-dial delay 8.42s: the INVITE was sent at 0.000s and the first 180 Ringing arrived at 8.420s (threshold 5.0s)
+
+and the model explains:
+
+> The most likely root cause for the observed post-dial delay is a slow DNS lookup or route fallback. [...] the proxy took several seconds to resolve the destination IP address or route, resulting in a delay before initiating the call.
+
+followed by three next checks: DNS lookup timing, the fallback mechanism, and the route configuration.
+
+| Node | ms |
+|---|---:|
+| parse_trace | 0.7 |
+| detect_issues | 0.1 |
+| retrieve_reference | 1.7 |
+| diagnose (model call) | 23290.2 |
+| report | 0.1 |
+
+Nearly all the time is the model call: about 20-24 s per trace on this CPU, against under 3 ms for everything else. That is why the graph skips the model for a healthy call ([`examples/normal_call.report.md`](examples/normal_call.report.md)).
+
+**What I learned from the first real runs:** the 3B model first got details wrong. It said the INVITE was resent when it was the 200 OK, and it placed the delay between 180 and 200 instead of between INVITE and 180. Both errors came from my finding text: it said "200 (INVITE)" and "INVITE to 180" too tersely. Rewording the findings so they couldn't be misread, and telling the model to trust them rather than recompute times, fixed both. Clear input mattered more than prompt instructions.
+
 ### Sample traces
 
 All traces are **synthetic**, written for this repo and loosely modelled on the RFC 3665 call flows (SDP bodies left out).
@@ -104,6 +128,7 @@ src/sip_triage/
   __main__.py   command line
 knowledge/      short reference notes (keywords on the first line)
 samples/        synthetic SIP traces
+examples/       real reports from a local qwen2.5:3b run
 tests/          pytest
 ```
 

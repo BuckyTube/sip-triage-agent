@@ -43,7 +43,7 @@ def check_retransmissions(messages: list[dict]) -> list[dict]:
         if n < 2:
             continue
         src, dst, kind, method, status, _, cseq_method = k
-        what = method if kind == "request" else f"{status} ({cseq_method})"
+        what = f"{method} request" if kind == "request" else f"{status} response to the {cseq_method}"
         times = [m["time"] for m in messages if key(m) == k]
         findings.append({
             "type": "retransmission",
@@ -105,7 +105,10 @@ def check_post_dial_delay(messages: list[dict], threshold_s: float = PDD_THRESHO
     return [{
         "type": "post_dial_delay",
         "severity": "medium",
-        "summary": f"Post-dial delay {pdd:.2f}s (INVITE to {first['status']} {first['reason']}); threshold {threshold_s:.1f}s",
+        "summary": (
+            f"Post-dial delay {pdd:.2f}s: the INVITE was sent at {start:.3f}s and the first "
+            f"{first['status']} {first['reason']} arrived at {first['time']:.3f}s (threshold {threshold_s:.1f}s)"
+        ),
         "keywords": ["post_dial_delay", "slow", str(first["status"])],
     }]
 
